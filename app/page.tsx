@@ -6,7 +6,7 @@ import * as THREE from "three";
 import useIsMobile from "./hooks/useIsMobile";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
-import { ContactLink, DarkModeToggleIcon, DarkModeToggleLink, GitHubLink, LinksContainer, PageContainer } from "./components/StyledComponents";
+import { ContactLink, DarkModeToggleIcon, DarkModeToggleLink, LinksContainer, PageContainer } from "./components/StyledComponents";
 import BubblesFeaturedCard from "./components/BubblesFeaturedCard";
 import CamblyFeaturedCard from "./components/CamblyFeaturedCard";
 import LoadingScreen from "./components/LoadingScreen";
@@ -15,6 +15,7 @@ import LivingRoom from "./components/LivingRoom";
 import React from "react";
 import FreelanceFeaturedCard from "./components/FreelanceFeaturedCard";
 import ContactFeaturedCard from "./components/ContactFeaturedCard";
+import MetaFeaturedCard from "./components/MetaFeaturedCard";
 // import DarkEffects from "./components/DarkEffects";
 // import Cursor from "./components/Cursor";
 
@@ -35,7 +36,7 @@ function Home() {
   const isMobile = useIsMobile();
   const [activeProject, setActiveProject] = useState(null);
   const [hoveredProject, setHoveredProject] = useState(null);
-  const [darkmode, setdarkmode] = useState(false);
+  const [darkmode, setdarkmode] = useState(true);
   const controlsRef = useRef<any>(null);
   const [shouldStartAnimation, setShouldStartAnimation] = useState(false);
   const [isAnimationDone, setIsAnimationDone] = useState(false);
@@ -78,6 +79,13 @@ function Home() {
               isvisible={featuredCard === "freelance"}
             />
           )}
+          {featuredCard === "meta" && (
+            <MetaFeaturedCard
+              onBackgroundClick={resetFeaturedCard}
+              darkmode={darkmode}
+              isvisible={featuredCard === "meta"}
+            />
+          )}
           {featuredCard === "contact" && (
             <ContactFeaturedCard
               onBackgroundClick={resetFeaturedCard}
@@ -103,13 +111,6 @@ function Home() {
         >
           Contact
         </ContactLink>
-        <GitHubLink
-          isMobile={isMobile}
-          href="https://github.com/joaquinkunkel/my-portfolio"
-          target="_blank"
-        >
-          Built with Next.js and React Three Fiber<br /><b>See code on GitHub</b>
-        </GitHubLink>
       </LinksContainer>
       <Canvas shadows>
         <Suspense

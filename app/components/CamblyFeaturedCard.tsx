@@ -73,7 +73,7 @@ const CamblyFeaturedCard: React.FC<CamblyCardProps> = ({
           <Row noWrap>
             <div>
               <FeaturedHeading>Cambly</FeaturedHeading>
-              <Caption>UX lead and front-end • 2019 - 2021</Caption>
+              <Caption>Product Designer who Codes • 2019 - 2021</Caption>
             </div>
             <Weblink
               href="https://cambly.com"

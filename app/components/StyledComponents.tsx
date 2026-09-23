@@ -51,19 +51,6 @@ export const ContactLink = styled.a<{ darkmode?: boolean; isMobile?: boolean }>`
     sans-serif;
 `;
 
-export const GitHubLink = styled.a<{ isMobile: boolean }>`
-  position: absolute;
-  z-index: 10;
-  text-align: right;
-  bottom: ${({ isMobile }) => (isMobile ? "40px" : "75px")};
-  right: ${({ isMobile }) => (isMobile ? "20px" : "60px")};
-  font-size: 14px;
-  font-family:
-    Radio Grotesk,
-    sans-serif,
-    monospace;
-`;
-
 // New Badge Card Styling
 export const BadgeCard = styled.div`
   padding: 4px 16px 24px;

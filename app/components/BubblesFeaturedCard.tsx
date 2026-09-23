@@ -55,7 +55,7 @@ const BubblesFeaturedCard: React.FC<BubblesCardProps> = ({
           <Row noWrap>
             <div>
               <FeaturedHeading>Bubbles</FeaturedHeading>
-              <Caption>UX Engineer (Founding) • 2021 - 2024</Caption>
+              <Caption>Founding Product Designer • 2021 - 2024</Caption>
             </div>
             <Weblink
               href="https://usebubbles.com"

@@ -1,21 +1,32 @@
 import { RoundedBox } from "@react-three/drei";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import * as THREE from "three";
+import { Font, FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
-import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 
 function EngravedBox({
   text,
   position,
   rotation,
+  args = [1.8, 0.4, 1.8],
+  color = "#6a60ab",
+  textColor = "#732e44",
+  textSize = 0.2,
+  metalness = 0.3,
+  roughness = 0.4,
 }: {
   text: string;
-  position: number[];
-  rotation?: THREE.Euler;
+  position?: [number, number, number];
+  rotation?: [number, number, number];
+  args?: [number, number, number];
+  color?: string;
+  textColor?: string;
+  textSize?: number;
+  metalness?: number;
+  roughness?: number;
 }) {
-  const [font, setFont] = useState<any>(null);
+  const [font, setFont] = useState<Font | null>(null);
 
-  // Load the font on component mount
   useEffect(() => {
     const loader = new FontLoader();
     loader.load("/fonts/Supply_Bold.json", (loadedFont) => {
@@ -23,47 +34,42 @@ function EngravedBox({
     });
   }, []);
 
-  // Return null or a loading fallback if the font is not yet loaded
-  if (!font) {
-    return null;
-  }
+  const textGeometry = useMemo(() => {
+    if (!font || !text) return null;
+    const geometry = new TextGeometry(text, {
+      font,
+      size: textSize,
+      depth: 0.02,
+      curveSegments: 12,
+    });
+    geometry.center();
+    return geometry;
+  }, [font, text, textSize]);
 
-  const textOptions = {
-    font,
-    size: 0.2, // Adjust size as needed
-    height: 0.02, // Adjust the depth of the engraving
-    curveSegments: 12,
-  };
-
-  // Create the text geometry after the font is loaded
-  const textGeometry = new TextGeometry(text, textOptions);
-
-  // Material for the engraved text
-  const textMaterial = new THREE.MeshStandardMaterial({
-    color: "#732e44", // Darker color for engraved text
-    metalness: 0.2,
-    roughness: 0.7,
-  });
+  const textMaterial = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: textColor,
+        metalness: 0.2,
+        roughness: 0.7,
+      }),
+    [textColor],
+  );
 
   return (
-    <group>
-      {/* The box */}
-      <RoundedBox
-        args={[1.8, 0.4, 1.8]}
-        radius={0.2}
-        smoothness={10}
-        position={[0, 0.35, 0]}
-      >
-        <meshStandardMaterial color="#6a60ab" metalness={0.3} roughness={0.4} />
+    <group position={position} rotation={rotation}>
+      <RoundedBox args={args} radius={0.2} smoothness={10}>
+        <meshStandardMaterial color={color} metalness={metalness} roughness={roughness} />
       </RoundedBox>
 
-      {/* Engraved text */}
-      <mesh
-        geometry={textGeometry}
-        material={textMaterial}
-        position={[-0.65, 0.35, 0.89]} // Adjusting position slightly out from the box
-        rotation={rotation}
-      />
+      {/* Sunk into the front face so only a sliver protrudes */}
+      {textGeometry && (
+        <mesh
+          geometry={textGeometry}
+          material={textMaterial}
+          position={[0, 0, args[2] / 2 - 0.005]}
+        />
+      )}
     </group>
   );
 }

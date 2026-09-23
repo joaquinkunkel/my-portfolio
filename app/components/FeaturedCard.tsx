@@ -4,7 +4,7 @@ import { Section, StyledFontAwesomeIcon, Weblink } from "./StyledComponents";
 import { useCallback } from "react";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 
-export type FeaturedCard = "bubbles" | "cambly" | "freelance" | "contact" | null;
+export type FeaturedCard = "bubbles" | "cambly" | "freelance" | "meta" | "contact" | null;
 
 export const cardVariants = {
   hidden: { opacity: 0 },
