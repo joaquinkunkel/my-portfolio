@@ -607,7 +607,7 @@ const LivingRoom = ({
           />
         </RoundedBox>
         <pointLight
-          position={[11, 2, -9]}
+          position={[12.1, 2, -7.2]}
           intensity={hoveredObject === "bird" ? 25 : 0.1}
           distance={59}
           color="orange"

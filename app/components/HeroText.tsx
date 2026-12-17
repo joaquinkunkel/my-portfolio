@@ -26,7 +26,7 @@ function useMetaWordmark() {
 }
 
 const TITLE = "Hi. I'm Joaquín.";
-const INTRO = "I design, prototype, & build delightful products for humans to learn, remember, and connect.";
+const INTRO = "Product designer who ships code, designing AI products across SW and HW surfaces.";
 const LEAD = "Currently at ";
 const TRAIL = " shaping experiences for emerging wearable devices.";
 // Non-breaking spaces reserve room for the logo and keep it from wrapping mid-logo
@@ -142,7 +142,7 @@ function HeroText({
         fontSize={titleSize}
         anchorX={align}
         anchorY={columns ? "top" : "middle"}
-        font="/fonts/RadioGrotesk-Bold.otf"
+        font="/fonts/COOPBL.TTF"
         color={darkmode ? "#ffffff" : "#383842"}
         onSync={(troika: any) => setTitleWidth(blockSize(troika).width)}
       >

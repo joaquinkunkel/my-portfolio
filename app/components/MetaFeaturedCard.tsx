@@ -58,9 +58,9 @@ const MetaFeaturedCard: React.FC<MetaCardProps> = ({
         </MotionWrapper>
         <MotionWrapper fullWidth>
           <QuoteType>
-            I design for Emerging Devices at Meta Reality Labs, shaping how
-            people interact with new wearable hardware and AI. I joined Meta
-            when it acquired Limitless in December 2025.
+            I joined Meta when it acquired Limitless in December 2025. I
+            design for Emerging Devices at Meta Reality Labs, shaping how
+            people interact with new wearable hardware and AI.
           </QuoteType>
         </MotionWrapper>
       </Row>
