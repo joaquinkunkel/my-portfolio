@@ -17,6 +17,7 @@ import {
   Section,
   GridList,
   CardHeader,
+  CaseStudyLink,
 } from "./StyledComponents"; // Ensure to import all the necessary styles and components
 import VideoWithPlaceholder from "./VideoWithPlaceholder";
 import CVListItem from "./CVListItem";
@@ -68,6 +69,12 @@ const BubblesFeaturedCard: React.FC<BubblesCardProps> = ({
           </Row>
         </MotionWrapper>
       </CardHeader>
+
+      <MotionWrapper>
+        <CaseStudyLink href="/work/bubbles-titles" $darkmode={darkmode}>
+          Case study: Encouraging TLDRs for async conversations →
+        </CaseStudyLink>
+      </MotionWrapper>
 
       <Row spaceBetween>
         <MotionWrapper fullWidth>

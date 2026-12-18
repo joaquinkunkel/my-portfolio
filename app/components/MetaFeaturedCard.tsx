@@ -13,6 +13,7 @@ import FeaturedCard from "./FeaturedCard";
 import {
   Caption,
   CardHeader,
+  CaseStudyLink,
   FeaturedHeading,
   GridList,
   QuoteType,
@@ -49,6 +50,12 @@ const MetaFeaturedCard: React.FC<MetaCardProps> = ({
           </Row>
         </MotionWrapper>
       </CardHeader>
+
+      <MotionWrapper>
+        <CaseStudyLink href="/work/limitless-recording" $darkmode={darkmode}>
+          Case study: Fixing trust in recording controls at Limitless →
+        </CaseStudyLink>
+      </MotionWrapper>
 
       <Row spaceBetween noWrap>
         <MotionWrapper style={{ flexShrink: 0 }}>

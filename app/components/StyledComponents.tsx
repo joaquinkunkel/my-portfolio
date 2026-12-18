@@ -1,4 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import styled, { css } from "styled-components";
 import Lightbulb from "../../public/icons/bulb.svg";
 
@@ -272,6 +273,18 @@ export const Weblink = styled.a<{ darkmode ?: boolean }>`
   @media screen and (max-width: 600px) {
     position: static;
   }
+`;
+
+export const CaseStudyLink = styled(Link)<{ $darkmode?: boolean }>`
+  display: inline-block;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-family: "Radio Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.9em;
+  background: ${({ $darkmode }) => ($darkmode ? "white" : "#303a49")};
+  color: ${({ $darkmode }) => ($darkmode ? "#383842" : "#f4f4f4")};
 `;
 
 export const Caption = styled.p`

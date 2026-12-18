@@ -7,6 +7,7 @@ import {
   Weblink,
   StyledGraph,
   CardHeader,
+  CaseStudyLink,
   GridList,
   QuoteType,
   MobileColumns,
@@ -84,6 +85,16 @@ const CamblyFeaturedCard: React.FC<CamblyCardProps> = ({
           </Row>
         </MotionWrapper>
       </CardHeader>
+      <MotionWrapper>
+        <CaseStudyLink
+          href="https://informal-music-255821.framer.app/cambly-onboarding"
+          target="_blank"
+          rel="noopener noreferrer"
+          $darkmode={darkmode}
+        >
+          Case study: Cambly onboarding ↗
+        </CaseStudyLink>
+      </MotionWrapper>
       <Row>
         <MotionWrapper fullWidth>
           <VideoWithPlaceholder src={video1Src} />
