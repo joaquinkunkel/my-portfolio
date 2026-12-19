@@ -26,9 +26,10 @@ function useMetaWordmark() {
 }
 
 const TITLE = "Hi. I'm Joaquín.";
-const INTRO = "Product designer who ships code, designing AI products across SW and HW surfaces.";
-const LEAD = "Currently at ";
-const TRAIL = " shaping experiences for emerging wearable devices.";
+const INTRO = "I’m a product designer for AI and wearables. I prototype with live models and ship production\u00A0UI.";
+const LEAD = "Now at ";
+const TRAIL =
+  " Reality Labs, designing for emerging wearables. Before that: Limitless (acquired by Meta), Bubbles and Cambly.";
 // Non-breaking spaces reserve room for the logo and keep it from wrapping mid-logo
 const NBSP = "\u00A0";
 const COLUMNS_MIN_WIDTH = 1000;

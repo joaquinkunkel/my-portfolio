@@ -1,5 +1,16 @@
 import type { Metadata } from "next";
-import { CaseStudy, Figure, List, P, Section } from "../CaseStudy";
+import {
+  CaseStudy,
+  Figure,
+  IconVideo,
+  List,
+  MediaRow,
+  P,
+  PhoneVideo,
+  Quote,
+  Section,
+} from "../CaseStudy";
+import { LimitlessCover } from "./Cover";
 
 export const metadata: Metadata = {
   title: "Fixing trust in on-screen recording controls · Joaquin Kunkel",
@@ -7,23 +18,23 @@ export const metadata: Metadata = {
     "How a small UI inconsistency in the Limitless app revealed a bigger problem with communicating listening state.",
 };
 
-const img = (name: string) => `/case-studies/limitless-recording/${name}.jpg`;
+const asset = (name: string) => `/case-studies/limitless-recording/${name}`;
+const img = (name: string) => asset(`${name}.jpg`);
 
 export default function LimitlessRecordingCaseStudy() {
   return (
     <CaseStudy
-      eyebrow="Limitless case study"
       title="Fixing trust in on-screen recording controls"
       summary="A small UI inconsistency revealed a larger problem: the app wasn't clearly communicating when the Pendant was listening."
+      cover={<LimitlessCover />}
       meta={[
-        { label: "Company", value: "Limitless" },
-        { label: "Year", value: "2025" },
+        { label: "Company", value: "Limitless (acquired by Meta)" },
+        { label: "Shipped", value: "July 2025" },
         { label: "Role", value: "Led UX, built in React Native" },
         { label: "Platform", value: "iOS & Android app + Pendant" },
       ]}
       stats={[
-        { value: "90%", label: "of users found the toggle without prompting" },
-        { value: "100%", label: "of the try-and-fail frustration eliminated" },
+        { value: "9 of 10", label: "testers found the Listening toggle without help, across 10 user testing sessions" },
       ]}
     >
       <Section title="Context">
@@ -102,19 +113,48 @@ export default function LimitlessRecordingCaseStudy() {
           alt="The tab bar with the Settings tab shown as a Pendant icon"
           caption="Though the toggle action differs, the listening indicator matches."
         />
-        <Figure
-          src={img("final-states")}
-          alt="Listening and not-listening states of the Pendant tab icon in light and dark mode"
-          caption="Final listening states in light and dark mode."
-        />
+      </Section>
+
+      <Section title="Building it">
+        <P>
+          I built the change myself in React Native, on top of the app&apos;s component library of
+          80+ components, from atoms to full views, with front-end state managed in MobX. Being
+          the one shipping it shaped two calls:
+        </P>
+        <List>
+          <li>
+            <b>A static glow, not an animated one.</b> The indicator sits in the tab bar on every
+            screen, all day, so I shipped a static asset rather than spend battery and frame rate on
+            an animation.
+          </li>
+          <li>
+            <b>The tab icon first, the walkthrough later.</b> I shipped the indicator and the
+            Settings toggle on their own, and pushed the onboarding walkthrough to a follow-up.
+          </li>
+        </List>
       </Section>
 
       <Section title="Results">
-        <List>
-          <li>Users were happy with the change.</li>
-          <li>90% of users found the toggle intuitively, without prompting.</li>
-          <li>It eliminated the frustration of trying to toggle recording and failing.</li>
-        </List>
+        <P>
+          The new controls shipped in July 2025. In 10 user testing sessions, 9 of 10 testers found
+          the Listening toggle without help.
+        </P>
+        <Quote>
+          New UI is lovely. Loving the Airbnb-style icons.
+          <cite>Member of the Limitless Slack community, July 2025</cite>
+        </Quote>
+      </Section>
+
+      <Section title="Beyond the owner's phone">
+        <P>
+          The person wearing the Pendant isn&apos;t the only one affected. Everyone nearby is
+          being recorded too, and they can&apos;t see the app. &quot;Is it listening?&quot; is the
+          open question for this whole category of devices, and bystander consent starts with the
+          wearer knowing the answer for certain. When the state is always visible and the toggle is
+          one tap away, the wearer can answer honestly when someone asks, and turn it off right
+          away. A clear signal for the owner is the first step toward signals the people around
+          them can read too.
+        </P>
       </Section>
 
       <Section title="Follow-ups">
@@ -123,6 +163,17 @@ export default function LimitlessRecordingCaseStudy() {
           <li>Showing that it&apos;s working in the Lifelog empty state.</li>
           <li>Starred moments in the Lifelog icon.</li>
         </List>
+        <MediaRow>
+          <PhoneVideo
+            src={asset("lifelog-empty-state.mp4")}
+            caption="Showing it's working in the Lifelog empty state."
+          />
+          <IconVideo
+            src={asset("lifelog-icon.mp4")}
+            caption="Starred moments in the Lifelog icon."
+            playbackRate={0.5}
+          />
+        </MediaRow>
       </Section>
 
       <Section title="Learnings">

@@ -20,7 +20,7 @@ function LoadingScreen({ onLoaded }: { onLoaded: () => void }) {
             fontFamily: "Cooper Black, sans-serif",
           }}
         >
-          Loading... {progress.toFixed(2)}%
+          Setting up the room… {Math.round(progress)}%
         </div>
       </Html>
     );

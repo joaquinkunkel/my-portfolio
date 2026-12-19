@@ -3,69 +3,222 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, MotionConfig } from "framer-motion";
 import styled from "styled-components";
 
+// One shade lighter than the Figma deck's slide background (#1c1b24)
+const PAGE_BG = "#1e1d26";
+
 interface CaseStudyProps {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   summary: string;
+  cover?: React.ReactNode;
   meta: { label: string; value: string }[];
   stats?: { value: string; label: string }[];
   children: React.ReactNode;
 }
 
-export function CaseStudy({ eyebrow, title, summary, meta, stats, children }: CaseStudyProps) {
+const EASE = [0.22, 1, 0.36, 1] as const;
+export const STAGGER = 0.08;
+
+// Fades and slides its content up the first time it scrolls into view
+export function Reveal({
+  children,
+  delay = 0,
+  className,
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
-    <Page>
-      <Article>
-        <BackLink href="/">← Joaquín Kunkel</BackLink>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <Title>{title}</Title>
-        <Summary>{summary}</Summary>
-        <MetaGrid>
-          {meta.map(({ label, value }) => (
-            <div key={label}>
-              <MetaLabel>{label}</MetaLabel>
-              <MetaValue>{value}</MetaValue>
-            </div>
-          ))}
-        </MetaGrid>
-        {stats && (
-          <Stats>
-            {stats.map(({ value, label }) => (
-              <Stat key={label}>
-                <StatValue>{value}</StatValue>
-                <StatLabel>{label}</StatLabel>
-              </Stat>
-            ))}
-          </Stats>
-        )}
-        {children}
-        <Footer>
-          <BackLink href="/">← Back to portfolio</BackLink>
-        </Footer>
-      </Article>
-    </Page>
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+      transition={{ duration: 0.7, ease: EASE, delay }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+// The cover's own layers stagger in over the first few steps, so the header follows them
+const COVER_STEPS = 4;
+
+export function CaseStudy({
+  eyebrow,
+  title,
+  summary,
+  cover,
+  meta,
+  stats,
+  children,
+}: CaseStudyProps) {
+  const step = (n: number) => (n + (cover ? COVER_STEPS : 1)) * STAGGER;
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <Page>
+        <Article>
+          <Reveal>
+            <BackLink href="/">← Joaquín Kunkel</BackLink>
+          </Reveal>
+          {cover}
+          {eyebrow && (
+            <Reveal delay={step(0)}>
+              <Eyebrow>{eyebrow}</Eyebrow>
+            </Reveal>
+          )}
+          <Reveal delay={step(1)}>
+            <Title $spaced={!eyebrow}>{title}</Title>
+          </Reveal>
+          <Reveal delay={step(2)}>
+            <Summary>{summary}</Summary>
+          </Reveal>
+          <Reveal delay={step(3)}>
+            <MetaGrid>
+              {meta.map(({ label, value }) => (
+                <div key={label}>
+                  <MetaLabel>{label}</MetaLabel>
+                  <MetaValue>{value}</MetaValue>
+                </div>
+              ))}
+            </MetaGrid>
+          </Reveal>
+          {stats && (
+            <Reveal delay={step(4)}>
+              <Stats>
+                {stats.map(({ value, label }) => (
+                  <Stat key={label}>
+                    <StatValue>{value}</StatValue>
+                    <StatLabel>{label}</StatLabel>
+                  </Stat>
+                ))}
+              </Stats>
+            </Reveal>
+          )}
+          {children}
+          <Reveal>
+            <Footer>
+              <BackLink href="/">← Back to portfolio</BackLink>
+            </Footer>
+          </Reveal>
+        </Article>
+      </Page>
+    </MotionConfig>
+  );
+}
+
+export function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
     <StyledSection>
-      <SectionTitle>{title}</SectionTitle>
-      {children}
+      <Reveal>
+        <SectionTitle>{title}</SectionTitle>
+      </Reveal>
+      {React.Children.toArray(children).map((child, i) => (
+        <Reveal key={i} delay={Math.min(i + 1, 3) * STAGGER}>
+          {child}
+        </Reveal>
+      ))}
     </StyledSection>
   );
 }
 
-export function Figure({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+export function Figure({
+  src,
+  alt,
+  caption,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+}) {
   return (
     <StyledFigure>
-      <Image src={src} alt={alt} width={1600} height={900} sizes="(max-width: 860px) 100vw, 860px" />
+      <Image
+        src={src}
+        alt={alt}
+        width={1600}
+        height={900}
+        sizes="(max-width: 860px) 100vw, 860px"
+      />
       {caption && <figcaption>{caption}</figcaption>}
     </StyledFigure>
   );
 }
+
+// Phone recording cropped like the deck: rounded top corners, status bar hidden, and the deck's fade overlay at the bottom
+export function PhoneVideo({
+  src,
+  caption,
+}: {
+  src: string;
+  caption?: string;
+}) {
+  return (
+    <MediaFigure>
+      <PhoneCrop>
+        <PhoneScreen>
+          <video src={src} autoPlay loop muted playsInline />
+          <StatusBarCover />
+        </PhoneScreen>
+      </PhoneCrop>
+      {caption && <figcaption>{caption}</figcaption>}
+    </MediaFigure>
+  );
+}
+
+export function IconVideo({
+  src,
+  caption,
+  playbackRate = 1,
+}: {
+  src: string;
+  caption?: string;
+  playbackRate?: number;
+}) {
+  return (
+    <MediaFigure>
+      <IconFrame>
+        <video
+          src={src}
+          autoPlay
+          loop
+          muted
+          playsInline
+          ref={(video) => {
+            if (video) video.playbackRate = playbackRate;
+          }}
+          onLoadedMetadata={(e) =>
+            (e.currentTarget.playbackRate = playbackRate)
+          }
+        />
+      </IconFrame>
+      {caption && <figcaption>{caption}</figcaption>}
+    </MediaFigure>
+  );
+}
+
+export const MediaRow = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 48px;
+  margin: 32px 0;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+  }
+`;
 
 export const P = styled.p`
   margin: 0 0 16px;
@@ -106,7 +259,8 @@ export const Quote = styled.blockquote`
 
 const Page = styled.main`
   min-height: 100svh;
-  background: #1c1e24;
+  overflow-x: clip;
+  background: ${PAGE_BG};
   color: rgba(255, 255, 255, 0.8);
   font-family: "Radio Grotesk", "Supply", sans-serif;
   line-height: 1.6;
@@ -140,12 +294,12 @@ const Eyebrow = styled.p`
   opacity: 0.6;
 `;
 
-const Title = styled.h1`
+const Title = styled.h1<{ $spaced?: boolean }>`
   font-family: "Cooper Black", serif;
   font-size: clamp(36px, 6vw, 56px);
   line-height: 1.1;
   color: #fcfdff;
-  margin: 0 0 20px;
+  margin: ${({ $spaced }) => ($spaced ? "56px" : "0")} 0 20px;
 `;
 
 const Summary = styled.p`
@@ -225,6 +379,70 @@ const StyledFigure = styled.figure`
     margin-top: 10px;
     font-size: 14px;
     opacity: 0.6;
+  }
+`;
+
+const MediaFigure = styled.figure`
+  margin: 0;
+  width: 280px;
+  max-width: 100%;
+
+  figcaption {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.6;
+    text-align: center;
+  }
+`;
+
+const PhoneCrop = styled.div`
+  position: relative;
+  aspect-ratio: 567 / 770;
+  overflow: hidden;
+  border-radius: 34px 34px 0 0;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(30, 29, 38, 0) 73.1%,
+      rgba(30, 29, 38, 0.2) 84.1%,
+      ${PAGE_BG} 100%
+    );
+  }
+`;
+
+const PhoneScreen = styled.div`
+  position: relative;
+  aspect-ratio: 567 / 1222;
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+`;
+
+const StatusBarCover = styled.div`
+  position: absolute;
+  top: 0.9%;
+  left: 7.6%;
+  width: 84.8%;
+  height: 6.2%;
+  background: #f0f0f5;
+`;
+
+const IconFrame = styled.div`
+  aspect-ratio: 472 / 475;
+  border-radius: 17%;
+  overflow: hidden;
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;
 
