@@ -13,7 +13,7 @@ import {
 import { LimitlessCover } from "./Cover";
 
 export const metadata: Metadata = {
-  title: "Fixing trust in on-screen recording controls · Joaquin Kunkel",
+  title: "Hello Pendant, are you listening? · Joaquin Kunkel",
   description:
     "How a small UI inconsistency in the Limitless app revealed a bigger problem with communicating listening state.",
 };
@@ -24,11 +24,14 @@ const img = (name: string) => asset(`${name}.jpg`);
 export default function LimitlessRecordingCaseStudy() {
   return (
     <CaseStudy
-      title="Fixing trust in on-screen recording controls"
-      summary="A small UI inconsistency revealed a larger problem: the app wasn't clearly communicating when the Pendant was listening."
+      title={"Hello\u00A0Pendant, are you listening?"}
+      summary="Fixing trust by surfacing clear recording state and controls"
       cover={<LimitlessCover />}
+      company={{
+        name: "Limitless (acquired by Meta)",
+        logoVideo: asset("limitless-meta-logo.mp4"),
+      }}
       meta={[
-        { label: "Company", value: "Limitless (acquired by Meta)" },
         { label: "Shipped", value: "July 2025" },
         { label: "Role", value: "Led UX, built in React Native" },
         { label: "Platform", value: "iOS & Android app + Pendant" },

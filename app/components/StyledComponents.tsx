@@ -1,5 +1,4 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from "next/link";
 import styled, { css } from "styled-components";
 import Lightbulb from "../../public/icons/bulb.svg";
 
@@ -25,31 +24,35 @@ export const DarkModeToggleLink = styled.a<{ isMobile: boolean }>`
   left: ${(props) => (props.isMobile ? "20px" : "60px")};
 `;
 
+// Holds the top nav and hero text in normal flow so they can never overlap
+export const HomeHeader = styled.header`
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 75px 60px 0;
+  pointer-events: none;
+
+  @media (max-height: 600px) {
+    gap: 16px;
+    padding-top: 24px;
+  }
+  @media (max-width: 768px) {
+    gap: 16px;
+    padding: 20px 20px 0;
+  }
+`;
+
 export const DarkModeToggleIcon = styled(Lightbulb)<{ darkmode: boolean }>`
   width: 32px;
   height: 32px;
   filter: ${(props) => (props.darkmode ? "invert()" : "none")};
   stroke-width: 9;
   stroke: black;
-`;
-
-export const ContactLink = styled.a<{ darkmode?: boolean; isMobile?: boolean }>`
-  position: absolute;
-  z-index: 10;
-  top: ${(props) => (props.isMobile ? "20px" : "75px")};
-  right: ${(props) => (props.isMobile ? "20px" : "60px")};
-  padding: 2px 10px;
-  background: ${(props) => (props.darkmode ? "white" : "#303a49")};
-  color: ${(props) => (props.darkmode ? "#383842" : "#f4f4f4")};
-  border-radius: 20px;
-  cursor: pointer;
-  font-family:
-    Cooper Black,
-    Supply,
-    Radio Grotesk,
-    sans-serif,
-    monospace,
-    sans-serif;
 `;
 
 // New Badge Card Styling
@@ -146,6 +149,16 @@ export const FeaturedHeading = styled.h1`
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 8px;
+`;
+
+export const CompanyHeading = styled(FeaturedHeading)`
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+
+  @media (max-width: 600px) {
+    font-size: 44px;
+  }
 `;
 
 export const svgGraph = (
@@ -273,18 +286,6 @@ export const Weblink = styled.a<{ darkmode ?: boolean }>`
   @media screen and (max-width: 600px) {
     position: static;
   }
-`;
-
-export const CaseStudyLink = styled(Link)<{ $darkmode?: boolean }>`
-  display: inline-block;
-  margin-top: 4px;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-family: "Radio Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: 0.9em;
-  background: ${({ $darkmode }) => ($darkmode ? "white" : "#303a49")};
-  color: ${({ $darkmode }) => ($darkmode ? "#383842" : "#f4f4f4")};
 `;
 
 export const Caption = styled.p`

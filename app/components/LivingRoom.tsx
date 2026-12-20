@@ -11,7 +11,6 @@ import { gradientShaderMaterial, textShader, tvScreenShaderMaterial } from "../s
 import useIsMobile from "../hooks/useIsMobile";
 import { Text } from "@react-three/drei";
 import GlassyTVScreen from "./GlassyTVScreen";
-import HeroText from "./HeroText";
 import { FeaturedCard } from "./FeaturedCard";
 
 const PEDESTAL_SIZE: [number, number, number] = [1.65, 0.7, 1.65];
@@ -139,6 +138,7 @@ const LivingRoom = ({
   darkmode,
   setFeaturedCard,
   shouldStartAnimation,
+  setShouldStartAnimation,
   isAnimationDone,
   setIsAnimationDone,
 }: {
@@ -198,6 +198,12 @@ const LivingRoom = ({
       window.removeEventListener("mousemove", handleMouseMove);
     };
   }, [size]);
+
+  // The room only mounts once its assets have loaded. When they're already cached (e.g. navigating
+  // back from a case study) the loading fallback never renders, so its onLoaded never fires.
+  useEffect(() => {
+    setShouldStartAnimation(true);
+  }, [setShouldStartAnimation]);
 
   useEffect(() => {
     if (shouldStartAnimation) {
@@ -274,15 +280,6 @@ const LivingRoom = ({
   
   return (
     <group position={[0, -1, 0]} scale={[1.1, 1.1, 1.1]}>
-      {/* Text elements with Billboard to face the camera */}
-      <Billboard>
-        <HeroText
-          darkmode={darkmode}
-          isMobile={isMobile}
-          textMaterial={darkmode ? textShader : undefined}
-        />
-      </Billboard>
-
       <group position={[0, -0.8, 0]}>
       <IOSIconShape />
 

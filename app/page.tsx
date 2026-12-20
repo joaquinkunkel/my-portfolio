@@ -6,7 +6,10 @@ import * as THREE from "three";
 import useIsMobile from "./hooks/useIsMobile";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
-import { ContactLink, DarkModeToggleIcon, DarkModeToggleLink, LinksContainer, PageContainer } from "./components/StyledComponents";
+import { DarkModeToggleIcon, DarkModeToggleLink, HomeHeader, LinksContainer, PageContainer } from "./components/StyledComponents";
+import TopNav from "./components/TopNav";
+import HeroText from "./components/HeroText";
+import CaseStudiesFeaturedCard from "./components/CaseStudiesFeaturedCard";
 import BubblesFeaturedCard from "./components/BubblesFeaturedCard";
 import CamblyFeaturedCard from "./components/CamblyFeaturedCard";
 import LoadingScreen from "./components/LoadingScreen";
@@ -93,6 +96,13 @@ function Home() {
               isvisible={featuredCard === "contact"}
             />
           )}
+          {featuredCard === "caseStudies" && (
+            <CaseStudiesFeaturedCard
+              onBackgroundClick={resetFeaturedCard}
+              darkmode={darkmode}
+              isvisible={featuredCard === "caseStudies"}
+            />
+          )}
         </>
       )}
       <LinksContainer isvisible={isAnimationDone} darkmode={darkmode}>
@@ -103,15 +113,16 @@ function Home() {
         >
           <DarkModeToggleIcon darkmode={darkmode} />
         </DarkModeToggleLink>
-        <ContactLink 
-          darkmode={darkmode} 
-          isMobile={isMobile}
-          onClick={() => setFeaturedCard("contact")}
-          target="_blank"
-        >
-          Contact
-        </ContactLink>
       </LinksContainer>
+      <HomeHeader>
+        <TopNav
+          darkmode={darkmode}
+          isVisible={isAnimationDone}
+          onCaseStudiesClick={() => setFeaturedCard("caseStudies")}
+          onContactClick={() => setFeaturedCard("contact")}
+        />
+        <HeroText darkmode={darkmode} visible={shouldStartAnimation} />
+      </HomeHeader>
       <Canvas shadows>
         <Suspense
           fallback={

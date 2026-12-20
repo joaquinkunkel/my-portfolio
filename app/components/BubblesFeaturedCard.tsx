@@ -9,7 +9,7 @@ import FeaturedCard from "./FeaturedCard";
 import {
   Row,
   Weblink,
-  FeaturedHeading,
+  CompanyHeading,
   Caption,
   BadgeCard,
   ProductHuntBadge,
@@ -17,15 +17,15 @@ import {
   Section,
   GridList,
   CardHeader,
-  CaseStudyLink,
 } from "./StyledComponents"; // Ensure to import all the necessary styles and components
+import CaseStudyEntry, { caseStudies } from "./CaseStudyEntry";
 import VideoWithPlaceholder from "./VideoWithPlaceholder";
 import CVListItem from "./CVListItem";
 import MotionWrapper from "./MotionWrapper";
 
 const video0Src =
   "https://framerusercontent.com/assets/9pblVpezInUsm3k7hitYccREWE.mp4";
-const video1Src =
+export const video1Src =
   "https://cdn.prod.website-files.com/63cc43d53b100d36f4967cc3/63d2f441daf96d163e51ee8b_Powerful%20(large)-transcode.mp4";
 const video2Src =
   "https://cdn.prod.website-files.com/63cc43d53b100d36f4967cc3/63dcda70e1e0cef9efc2262f_use-case_cta-2-transcode.mp4";
@@ -55,7 +55,7 @@ const BubblesFeaturedCard: React.FC<BubblesCardProps> = ({
         <MotionWrapper>
           <Row noWrap>
             <div>
-              <FeaturedHeading>Bubbles</FeaturedHeading>
+              <CompanyHeading>Bubbles</CompanyHeading>
               <Caption>Founding Product Designer • 2021 - 2024</Caption>
             </div>
             <Weblink
@@ -71,9 +71,11 @@ const BubblesFeaturedCard: React.FC<BubblesCardProps> = ({
       </CardHeader>
 
       <MotionWrapper>
-        <CaseStudyLink href="/work/bubbles-titles" $darkmode={darkmode}>
-          Case study: Encouraging TLDRs for async conversations →
-        </CaseStudyLink>
+        <CaseStudyEntry
+          study={caseStudies.bubbles}
+          darkmode={darkmode}
+          eyebrow="Case study"
+        />
       </MotionWrapper>
 
       <Row spaceBetween>

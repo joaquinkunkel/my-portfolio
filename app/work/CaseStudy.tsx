@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, MotionConfig } from "framer-motion";
 import styled from "styled-components";
+import LogoVideo from "../components/LogoVideo";
 
 // One shade lighter than the Figma deck's slide background (#1c1b24)
 const PAGE_BG = "#1e1d26";
@@ -14,6 +15,7 @@ interface CaseStudyProps {
   title: string;
   summary: string;
   cover?: React.ReactNode;
+  company?: { name: string; logoVideo?: string };
   meta: { label: string; value: string }[];
   stats?: { value: string; label: string }[];
   children: React.ReactNode;
@@ -53,11 +55,13 @@ export function CaseStudy({
   title,
   summary,
   cover,
+  company,
   meta,
   stats,
   children,
 }: CaseStudyProps) {
   const step = (n: number) => (n + (cover ? COVER_STEPS : 1)) * STAGGER;
+  const afterCompany = company ? 1 : 0;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -78,7 +82,18 @@ export function CaseStudy({
           <Reveal delay={step(2)}>
             <Summary>{summary}</Summary>
           </Reveal>
-          <Reveal delay={step(3)}>
+          {company && (
+            <Reveal delay={step(3)}>
+              <Company>
+                {company.logoVideo && (
+                  // Plays once and holds on the final logo
+                  <LogoVideo src={company.logoVideo} />
+                )}
+                <span>{company.name}</span>
+              </Company>
+            </Reveal>
+          )}
+          <Reveal delay={step(3 + afterCompany)}>
             <MetaGrid>
               {meta.map(({ label, value }) => (
                 <div key={label}>
@@ -89,7 +104,7 @@ export function CaseStudy({
             </MetaGrid>
           </Reveal>
           {stats && (
-            <Reveal delay={step(4)}>
+            <Reveal delay={step(4 + afterCompany)}>
               <Stats>
                 {stats.map(({ value, label }) => (
                   <Stat key={label}>
@@ -296,8 +311,9 @@ const Eyebrow = styled.p`
 
 const Title = styled.h1<{ $spaced?: boolean }>`
   font-family: "Cooper Black", serif;
-  font-size: clamp(36px, 6vw, 56px);
-  line-height: 1.1;
+  font-size: clamp(40px, 8vw, 72px);
+  line-height: 1.05;
+  text-wrap: balance;
   color: #fcfdff;
   margin: ${({ $spaced }) => ($spaced ? "56px" : "0")} 0 20px;
 `;
@@ -321,6 +337,14 @@ const MetaGrid = styled.div`
 const MetaLabel = styled.p`
   font-size: 13px;
   opacity: 0.55;
+`;
+
+const Company = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -16px 0 24px;
+  color: #fcfdff;
 `;
 
 const MetaValue = styled.p`
@@ -359,7 +383,8 @@ const StyledSection = styled.section`
 `;
 
 const SectionTitle = styled.h2`
-  font-weight: 700;
+  font-family: "Neue Machina", sans-serif;
+  font-weight: 800;
   font-size: 26px;
   color: #fcfdff;
   margin-bottom: 16px;

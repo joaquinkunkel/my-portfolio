@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CaseStudy, Figure, List, P, Quote, Section } from "../CaseStudy";
 
 export const metadata: Metadata = {
-  title: "Encouraging TLDRs for async conversations · Joaquin Kunkel",
+  title: "Name your Bubble · Joaquin Kunkel",
   description:
     "Strengthening Bubbles' growth loop by giving people context before they press play on a video message.",
 };
@@ -13,7 +13,7 @@ export default function BubblesTitlesCaseStudy() {
   return (
     <CaseStudy
       eyebrow="Bubbles case study"
-      title="Encouraging TLDRs for async conversations"
+      title="Name your Bubble"
       summary="Strengthening the growth loop by improving how people receive an asynchronous video message."
       meta={[
         { label: "Company", value: "Bubbles" },

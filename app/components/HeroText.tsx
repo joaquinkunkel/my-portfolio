@@ -1,184 +1,126 @@
-import { Text, useTexture } from "@react-three/drei";
-import { useFrame, useThree } from "@react-three/fiber";
-import React, { useMemo, useRef, useState } from "react";
-import * as THREE from "three";
-
-// The colored Meta logo turned into a white silhouette, so it can be tinted to match the text
-function useMetaWordmark() {
-  const source = useTexture("/img/meta-wordmark.png");
-
-  return useMemo(() => {
-    const image = source.image as HTMLImageElement;
-    const canvas = document.createElement("canvas");
-    canvas.width = image.width;
-    canvas.height = image.height;
-    const ctx = canvas.getContext("2d")!;
-    ctx.drawImage(image, 0, 0);
-    ctx.globalCompositeOperation = "source-in";
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    texture.anisotropy = 8;
-    return { texture, aspect: image.width / image.height };
-  }, [source]);
-}
+import { motion } from "framer-motion";
+import React from "react";
+import styled from "styled-components";
 
 const TITLE = "Hi. I'm Joaquín.";
-const INTRO = "I’m a product designer for AI and wearables. I prototype with live models and ship production\u00A0UI.";
-const LEAD = "Now at ";
+const INTRO = "Product designer who ships code, designing AI products across SW and HW\u00A0surfaces.";
+const LEAD = "Currently at ";
 const TRAIL =
-  " Reality Labs, designing for emerging wearables. Before that: Limitless (acquired by Meta), Bubbles and Cambly.";
-// Non-breaking spaces reserve room for the logo and keep it from wrapping mid-logo
-const NBSP = "\u00A0";
-const COLUMNS_MIN_WIDTH = 1000;
-// Matches the desktop left offset of the dark mode toggle (DarkModeToggleLink)
-const COLUMNS_LEFT_PX = 60;
+  ", designing for emerging wearables. Before that: Limitless (acquired by Meta), Bubbles and Cambly.";
 
-const blockSize = (troika: any) => {
-  const [minX, minY, maxX, maxY] = troika.textRenderInfo.blockBounds;
-  return { width: maxX - minX, height: maxY - minY };
-};
+// Title beside the paragraphs on wide screens, and on short landscape screens to save height
+const COLUMNS = "@media (min-width: 1000px), (min-width: 640px) and (max-height: 600px)";
 
-function HeroText({
-  darkmode,
-  isMobile,
-  textMaterial,
-}: {
-  darkmode: boolean;
-  isMobile: boolean;
-  textMaterial?: THREE.Material;
-}) {
-  const canvasWidth = useThree((state) => state.size.width);
-  const columns = !isMobile && canvasWidth >= COLUMNS_MIN_WIDTH;
+const Hero = styled(motion.div)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  pointer-events: none;
 
-  const titleSize = isMobile ? 1 : 0.65;
-  const fontSize = isMobile ? 0.42 : 0.3;
-  const maxWidth = 7;
-  const lineHeight = 1.45;
-  const paragraphGap = fontSize * 0.8;
-  const columnGap = 0.9;
+  ${COLUMNS} {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 58px;
+    text-align: left;
+  }
+  @media (max-height: 600px) {
+    gap: 8px 32px;
+  }
+`;
 
-  const textColor = darkmode ? "#fcfdff" : "#383842";
-  // Solid equivalent of the dark mode text shader (white at 60% over the page)
-  const logoColor = darkmode ? "#a6a7ab" : "#383842";
-  const wordmark = useMetaWordmark();
-  const logoHeight = fontSize * 0.85;
-  const logoWidth = logoHeight * wordmark.aspect;
+const Title = styled.h1<{ $darkmode: boolean }>`
+  margin: 0;
+  font-family: "Cooper Black", serif;
+  font-weight: normal;
+  font-size: 40px;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: ${({ $darkmode }) => ($darkmode ? "#ffffff" : "#383842")};
+  transition: color 0.3s ease-out;
 
-  const [spaceCount, setSpaceCount] = useState(20);
-  const [slot, setSlot] = useState<{ x: number; y: number } | null>(null);
-  const [titleWidth, setTitleWidth] = useState(0);
-  const [introSize, setIntroSize] = useState({ width: 0, height: 0 });
-  // Stacked: centered title above centered paragraphs. Columns: title left, paragraphs right.
-  const titleY = columns ? 6.2 : isMobile ? 10.7 : 6.5;
-  const paragraphsTop = columns ? 6.2 : isMobile ? 10 : 6.05;
-  const titleX = 0;
-  const paragraphsX = columns ? titleWidth + columnGap : 0;
+  @media (max-width: 768px) {
+    font-size: 36px;
+  }
+  @media (min-width: 1000px) {
+    font-size: 42px;
+  }
+  @media (max-height: 600px) {
+    font-size: 30px;
+  }
+  @media (max-height: 450px) {
+    font-size: 26px;
+  }
+`;
 
-  // In columns, pin the composition's left edge to a fixed screen offset as the camera moves
-  const groupRef = useRef<THREE.Group>(null);
-  const scratch = useMemo(
-    () => ({ origin: new THREE.Vector3(), forward: new THREE.Vector3(), scale: new THREE.Vector3() }),
-    [],
-  );
-  useFrame(({ camera, size }) => {
-    const group = groupRef.current;
-    const parent = group?.parent;
-    if (!group || !parent) return;
-    if (!columns) {
-      group.position.x = 0;
-      return;
-    }
-    const { origin, forward, scale } = scratch;
-    parent.getWorldPosition(origin);
-    camera.getWorldDirection(forward);
-    const depth = origin.clone().sub(camera.position).dot(forward);
-    const fov = THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov);
-    const unitsPerPx = (2 * depth * Math.tan(fov / 2)) / size.height;
-    const originPx = ((origin.project(camera).x + 1) / 2) * size.width;
-    parent.getWorldScale(scale);
-    group.position.x = ((COLUMNS_LEFT_PX - originPx) * unitsPerPx) / scale.x;
-  });
-  const secondTop = paragraphsTop - introSize.height - paragraphGap;
+const Paragraphs = styled.div<{ $darkmode: boolean }>`
+  display: flex;
+  flex-direction: column;
+  gap: 0.8em;
+  max-width: 23.3em;
+  font-family: "Radio Grotesk", sans-serif;
+  font-weight: normal;
+  font-size: 17px;
+  line-height: 1.45;
+  color: ${({ $darkmode }) => ($darkmode ? "rgba(255, 255, 255, 0.6)" : "#383842")};
+  transition: color 0.3s ease-out;
+  text-wrap: pretty;
 
-  const align = columns ? ("left" as const) : ("center" as const);
-  const paragraphProps = {
-    fontSize,
-    color: textColor,
-    font: "/fonts/SF-Pro-Text-Regular.otf",
-    material: textMaterial,
-    maxWidth,
-    textAlign: align,
-    anchorX: align,
-    anchorY: "top" as const,
-    lineHeight,
-  };
+  p {
+    margin: 0;
+  }
 
-  const handleSecondSync = (troika: any) => {
-    const carets: Float32Array | undefined = troika.textRenderInfo?.caretPositions;
-    if (!carets) return;
-    const first = LEAD.length;
-    const last = first + spaceCount - 1;
-    const startX = carets[first * 4];
-    const endX = carets[last * 4 + 1];
-    const bottom = carets[first * 4 + 2];
-    const topY = carets[first * 4 + 3];
+  @media (max-width: 768px) {
+    max-width: 16.7em;
+    font-size: 15.5px;
+  }
+  ${COLUMNS} {
+    max-width: 23.3em;
+    padding-top: 0.2em;
+  }
+  @media (min-width: 1000px) {
+    font-size: 19px;
+  }
+  @media (max-height: 600px) {
+    font-size: 14px;
+  }
+  @media (max-height: 450px) {
+    font-size: 13px;
+  }
+`;
 
-    const needed = Math.ceil(logoWidth / ((endX - startX) / spaceCount));
-    if (needed !== spaceCount) {
-      setSpaceCount(needed);
-      return;
-    }
-    setSlot({ x: (startX + endX) / 2, y: (bottom + topY) / 2 });
-  };
+// The colored Meta wordmark used as a mask, so it takes the text color
+const MetaWordmark = styled.span`
+  display: inline-block;
+  width: 4.25em;
+  height: 0.85em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+  mask: url("/img/meta-wordmark.png") center / contain no-repeat;
+  -webkit-mask: url("/img/meta-wordmark.png") center / contain no-repeat;
+`;
 
-  const ready = slot !== null && introSize.height > 0 && (!columns || titleWidth > 0);
-
+function HeroText({ darkmode, visible }: { darkmode: boolean; visible: boolean }) {
   return (
-    <group ref={groupRef} visible={ready}>
-      <Text
-        position={[titleX, titleY, 0]}
-        fontSize={titleSize}
-        anchorX={align}
-        anchorY={columns ? "top" : "middle"}
-        font="/fonts/COOPBL.TTF"
-        color={darkmode ? "#ffffff" : "#383842"}
-        onSync={(troika: any) => setTitleWidth(blockSize(troika).width)}
-      >
-        {TITLE}
-      </Text>
-
-      <Text
-        {...paragraphProps}
-        position={[paragraphsX, paragraphsTop, 0]}
-        onSync={(troika: any) => setIntroSize(blockSize(troika))}
-      >
-        {INTRO}
-      </Text>
-
-      <Text
-        {...paragraphProps}
-        position={[paragraphsX, secondTop, 0]}
-        onSync={handleSecondSync}
-      >
-        {LEAD + NBSP.repeat(spaceCount) + TRAIL}
-      </Text>
-
-      {slot && (
-        <mesh position={[paragraphsX + slot.x, secondTop + slot.y, 0]}>
-          <planeGeometry args={[logoWidth, logoHeight]} />
-          <meshBasicMaterial
-            map={wordmark.texture}
-            color={logoColor}
-            transparent
-            depthWrite={false}
-            toneMapped={false}
-          />
-        </mesh>
-      )}
-    </group>
+    <Hero
+      initial={{ opacity: 0, y: 8 }}
+      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+    >
+      <Title $darkmode={darkmode}>{TITLE}</Title>
+      <Paragraphs $darkmode={darkmode}>
+        <p>{INTRO}</p>
+        <p>
+          {LEAD}
+          <span style={{ whiteSpace: "nowrap" }}>
+            <MetaWordmark role="img" aria-label="Meta" />
+            {TRAIL.slice(0, 1)}
+          </span>
+          {TRAIL.slice(1)}
+        </p>
+      </Paragraphs>
+    </Hero>
   );
 }
 

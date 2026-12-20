@@ -13,8 +13,7 @@ import FeaturedCard from "./FeaturedCard";
 import {
   Caption,
   CardHeader,
-  CaseStudyLink,
-  FeaturedHeading,
+  CompanyHeading,
   GridList,
   QuoteType,
   Row,
@@ -22,6 +21,8 @@ import {
 } from "./StyledComponents";
 import CVListItem from "./CVListItem";
 import MotionWrapper from "./MotionWrapper";
+import LogoVideo from "./LogoVideo";
+import CaseStudyEntry, { caseStudies } from "./CaseStudyEntry";
 
 interface MetaCardProps {
   onBackgroundClick: () => void;
@@ -44,7 +45,7 @@ const MetaFeaturedCard: React.FC<MetaCardProps> = ({
         <MotionWrapper>
           <Row noWrap>
             <div>
-              <FeaturedHeading>Meta</FeaturedHeading>
+              <CompanyHeading>Meta</CompanyHeading>
               <Caption>Product Designer • Reality Labs • 2025 - now</Caption>
             </div>
           </Row>
@@ -52,16 +53,19 @@ const MetaFeaturedCard: React.FC<MetaCardProps> = ({
       </CardHeader>
 
       <MotionWrapper>
-        <CaseStudyLink href="/work/limitless-recording" $darkmode={darkmode}>
-          Case study: Fixing trust in recording controls at Limitless →
-        </CaseStudyLink>
+        <CaseStudyEntry
+          study={caseStudies.limitless}
+          darkmode={darkmode}
+          eyebrow="Case study"
+        />
       </MotionWrapper>
 
       <Row spaceBetween noWrap>
         <MotionWrapper style={{ flexShrink: 0 }}>
-          <CircleVideo>
-            <video src="/img/meta_animation.mp4" autoPlay loop muted playsInline />
-          </CircleVideo>
+          <LogoVideo
+            src="/case-studies/limitless-recording/limitless-meta-logo.mp4"
+            loop
+          />
         </MotionWrapper>
         <MotionWrapper fullWidth>
           <QuoteType>
@@ -134,21 +138,6 @@ const MetaFeaturedCard: React.FC<MetaCardProps> = ({
     </FeaturedCard>
   );
 };
-
-const CircleVideo = styled.div`
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  overflow: hidden;
-  flex-shrink: 0;
-
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transform: scale(1.2);
-  }
-`;
 
 const CompanyHeader = styled.div`
   display: flex;

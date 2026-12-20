@@ -1,13 +1,12 @@
 import React from "react";
 import {
   Caption,
-  FeaturedHeading,
+  CompanyHeading,
   Row,
   Section,
   Weblink,
   StyledGraph,
   CardHeader,
-  CaseStudyLink,
   GridList,
   QuoteType,
   MobileColumns,
@@ -15,6 +14,7 @@ import {
 import FeaturedCard from "./FeaturedCard";
 import CVListItem from "./CVListItem";
 import MotionWrapper from "./MotionWrapper";
+import CaseStudyEntry, { caseStudies } from "./CaseStudyEntry";
 import {
   faArrowTrendUp,
   faCode,
@@ -71,7 +71,7 @@ const CamblyFeaturedCard: React.FC<CamblyCardProps> = ({
         <MotionWrapper>
           <Row noWrap>
             <div>
-              <FeaturedHeading>Cambly</FeaturedHeading>
+              <CompanyHeading>Cambly</CompanyHeading>
               <Caption>Product Designer who Codes • 2019 - 2021</Caption>
             </div>
             <Weblink
@@ -86,14 +86,11 @@ const CamblyFeaturedCard: React.FC<CamblyCardProps> = ({
         </MotionWrapper>
       </CardHeader>
       <MotionWrapper>
-        <CaseStudyLink
-          href="https://informal-music-255821.framer.app/cambly-onboarding"
-          target="_blank"
-          rel="noopener noreferrer"
-          $darkmode={darkmode}
-        >
-          Case study: Cambly onboarding ↗
-        </CaseStudyLink>
+        <CaseStudyEntry
+          study={caseStudies.cambly}
+          darkmode={darkmode}
+          eyebrow="Case study"
+        />
       </MotionWrapper>
       <Row>
         <MotionWrapper fullWidth>

@@ -64,13 +64,17 @@ export function LimitlessCover() {
       </Layer>
 
       <Layer delay={STAGGER}>
-        <Pendant
-          src={src("pendant.svg")}
-          alt="The Limitless Pendant next to the app's tab bar, where the Settings tab is the Pendant icon; both glow while listening"
-          width={769}
-          height={833}
-          priority
-        />
+        <PendantShadow>
+          <Pendant
+            src={src("pendant.png")}
+            alt="The Limitless Pendant next to the app's tab bar, where the Settings tab is the Pendant icon; both glow while listening"
+            width={807}
+            height={1015}
+            sizes="(max-width: 900px) 28vw, 233px"
+            quality={90}
+            priority
+          />
+        </PendantShadow>
         <Led />
       </Layer>
     </Frame>
@@ -176,13 +180,20 @@ const Label = styled.span<{ $active?: boolean }>`
   color: ${({ $active }) => ($active ? "#9056f3" : "rgba(255, 255, 255, 0.5)")};
 `;
 
-// Figma's edited photo and its drop shadow, exported as SVG over the left 769 units of the frame
+// A regular <img> rather than an image inside an SVG, so small screens get a properly resized copy.
+// The PNG is pre-rotated: WebKit aliases the edges of images rotated with CSS.
+const PendantShadow = styled.div`
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 ${u(46.41)} ${u(128.32)} rgba(0, 0, 0, 0.25));
+`;
+
 const Pendant = styled(Image)`
   position: absolute;
-  left: 0;
-  top: 0;
-  width: ${u(769)};
-  height: 100%;
+  left: ${u(110.56)};
+  top: ${u(48)};
+  width: ${u(530.35)};
+  height: ${u(667.04)};
 `;
 
 const Led = styled.div`

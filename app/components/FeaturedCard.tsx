@@ -4,7 +4,14 @@ import { Section, StyledFontAwesomeIcon, Weblink } from "./StyledComponents";
 import { useCallback } from "react";
 import { faClose } from "@fortawesome/free-solid-svg-icons";
 
-export type FeaturedCard = "bubbles" | "cambly" | "freelance" | "meta" | "contact" | null;
+export type FeaturedCard =
+  | "bubbles"
+  | "cambly"
+  | "freelance"
+  | "meta"
+  | "contact"
+  | "caseStudies"
+  | null;
 
 export const cardVariants = {
   hidden: { opacity: 0 },
@@ -21,6 +28,7 @@ export interface IFeaturedCardProps {
   darkmode?: boolean;
   children: React.ReactNode;
   isvisible?: boolean;
+  maxWidth?: number;
 }
 
 const FeaturedCard: React.FC<IFeaturedCardProps> = ({
@@ -28,6 +36,7 @@ const FeaturedCard: React.FC<IFeaturedCardProps> = ({
   darkmode,
   children,
   isvisible,
+  maxWidth,
 }) => {
   const handleBackgroundClick = useCallback(
     (e: any) => {
@@ -51,7 +60,7 @@ const FeaturedCard: React.FC<IFeaturedCardProps> = ({
         variants={cardVariants}
         style={{ width: "100%" }}
       >
-        <CardWrapper>
+        <CardWrapper $maxWidth={maxWidth}>
           <CloseButton darkmode={darkmode} onClick={handleBackgroundClick}>
             <StyledFontAwesomeIcon icon={faClose} />
           </CloseButton>
@@ -88,10 +97,10 @@ const CardBackground = styled.div<{ isvisible?: boolean; darkmode?: boolean }>`
   }
 `;
 
-const CardWrapper = styled.div`
+const CardWrapper = styled.div<{ $maxWidth?: number }>`
   position: relative;
   width: 100%;
-  max-width: 620px;
+  max-width: ${({ $maxWidth = 620 }) => $maxWidth}px;
   margin: 0 auto;
 `;
 
